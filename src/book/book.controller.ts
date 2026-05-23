@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 
 import { BookService } from './book.service';
@@ -19,6 +20,12 @@ export class BookController {
 
   @Post()
   create(@Body() createBookDto: CreateBookDto) {
+    if (!createBookDto.title)
+      throw new BadRequestException('Book required title');
+    if (!createBookDto.author)
+      throw new BadRequestException('Book required author');
+    if (!createBookDto.publishedYear) createBookDto.publishedYear = 'unknow';
+
     return this.bookService.create(createBookDto);
   }
 
