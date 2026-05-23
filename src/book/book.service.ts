@@ -7,17 +7,17 @@ import { Book } from './entities/book.entity';
 export class BookService {
   private books: Book[] = [];
 
-  create(createBookDto: CreateBookDto) {
+  create(createBookDto: CreateBookDto): number {
     const id = this.books.length + 1;
     this.books.push({ id, ...createBookDto });
     return id;
   }
 
-  findAll() {
+  findAll(): typeof this.books {
     return this.books;
   }
 
-  findOne(id: number) {
+  findOne(id: number): Book | undefined {
     return this.books.find((book) => book.id === id);
   }
 
@@ -29,7 +29,7 @@ export class BookService {
     return this.books[index];
   }
 
-  remove(id: number) {
+  remove(id: number): Book | undefined {
     const index = this.books.findIndex((book) => book.id === id);
     if (index === -1) return undefined;
 

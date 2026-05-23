@@ -6,6 +6,7 @@ import {
   Patch,
   Param,
   Delete,
+  NotFoundException,
 } from '@nestjs/common';
 
 import { BookService } from './book.service';
@@ -28,16 +29,31 @@ export class BookController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.bookService.findOne(+id);
+    const result = this.bookService.findOne(+id);
+    if (result) {
+      return result;
+    } else {
+      throw new NotFoundException(`Not found id ${id}`);
+    }
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateBookDto: UpdateBookDto) {
-    return this.bookService.update(+id, updateBookDto);
+    const result = this.bookService.update(+id, updateBookDto);
+    if (result) {
+      return result;
+    } else {
+      throw new NotFoundException(`Not found id ${id}`);
+    }
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.bookService.remove(+id);
+    const result = this.bookService.remove(+id);
+    if (result) {
+      return result;
+    } else {
+      throw new NotFoundException(`Not found id ${id}`);
+    }
   }
 }
